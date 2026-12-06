@@ -14,29 +14,27 @@ with open("rates.json", encoding="utf-8") as f:
 s = data["markets"]["sanaa"]
 a = data["markets"]["aden"]
 
+# إزالة وسوم HTML مؤقتاً لاختبار الإرسال
 text = (
-    f"💵 <b>أسعار الصرف — {data['date']}</b>\n\n"
-    f"🏙 <b>صنعاء</b>\n"
+    f"💵 أسعار الصرف — {data['date']}\n\n"
+    f"🏙 صنعاء\n"
     f"🇺🇸 دولار: {num(s['USD'])}\n"
     f"🇸🇦 سعودي: {num(s['SAR'])}\n"
     f"🇦🇪 درهم: {num(s['AED'])}\n\n"
-    f"🌊 <b>عدن</b>\n"
+    f"🌊 عدن\n"
     f"🇺🇸 دولار: {num(a['USD'])}\n"
     f"🇸🇦 سعودي: {num(a['SAR'])}\n"
     f"🇦🇪 درهم: {num(a['AED'])}\n\n"
     f"⚠️ {data['note']}"
 )
 
-try:
-    r = requests.post(
-        f"https://api.telegram.org/bot{TOKEN}/sendMessage",
-        json={"chat_id": CHANNEL, "text": text, "parse_mode": "HTML"},
-        timeout=30,
-    )
-    if not r.ok:
-        print("🚨 خطأ من تيليجرام:", r.text)
-    r.raise_for_status()
+r = requests.post(
+    f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+    json={"chat_id": CHANNEL, "text": text}, # تم حذف parse_mode
+    timeout=30,
+)
+
+if not r.ok:
+    print("🚨 خطأ من تيليجرام:", r.text)
+else:
     print("✅ تم النشر بنجاح")
-except Exception as e:
-    print("🚨 خطأ غير متوقع:", e)
-    raise
