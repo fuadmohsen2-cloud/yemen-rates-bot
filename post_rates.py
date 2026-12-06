@@ -2,7 +2,6 @@ import json
 import os
 import requests
 
-# سحب التوكن واسم القناة من إعدادات GitHub السرية
 TOKEN = os.environ["BOT_TOKEN"]
 CHANNEL = os.environ["CHANNEL_ID"]
 
@@ -28,12 +27,16 @@ text = (
     f"⚠️ {data['note']}"
 )
 
-r = requests.post(
-    f"https://api.telegram.org/bot{TOKEN}/sendMessage",
-    json={"chat_id": CHANNEL, "text": text, "parse_mode": "HTML"},
-    timeout=30,
-)
-if not r.ok:
-    print("خطأ من تيليجرام:", r.text)
-r.raise_for_status()
-print("✅ تم النشر بنجاح")
+try:
+    r = requests.post(
+        f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+        json={"chat_id": CHANNEL, "text": text, "parse_mode": "HTML"},
+        timeout=30,
+    )
+    if not r.ok:
+        print("🚨 خطأ من تيليجرام:", r.text)
+    r.raise_for_status()
+    print("✅ تم النشر بنجاح")
+except Exception as e:
+    print("🚨 خطأ غير متوقع:", e)
+    raise
