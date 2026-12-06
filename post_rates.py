@@ -33,5 +33,7 @@ r = requests.post(
     json={"chat_id": CHANNEL, "text": text, "parse_mode": "HTML"},
     timeout=30,
 )
+if not r.ok:
+    print("خطأ من تيليجرام:", r.text)
 r.raise_for_status()
 print("✅ تم النشر بنجاح")
